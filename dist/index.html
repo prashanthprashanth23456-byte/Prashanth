@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN &amp; LLPIN Checker · FileSure</title>
+<link rel="stylesheet" href="style.css">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="sample" viewBox="0 0 24 24"><path d="M3 5h12M3 12h8M3 19h7M18 9q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m8 0h5v-5M4 12h16"/></symbol>
+</svg>
+<header><nav><div class="brand"><svg viewBox="0 0 34 36" fill="#2459ec"><path d="M2 6Q2 2 6 2H33L27 10H11V33H2Z"/><path d="M14 14H27L21 22H14Z" fill="#5995ff"/></svg>File<span>Sure</span></div>
+<button id="guide"><svg><use href="#book"/></svg>Format guide</button></nav></header>
+<main>
+<section class="hero"><div><h1>CIN &amp; LLPIN Checker</h1>
+<p>Validate Indian company and LLP identifiers in bulk and decode their details.</p></div>
+<img src="hero.svg" alt=""></section>
+<div class="panels">
+<section class="card entry">
+<div class="bar"><h2><svg><use href="#scan"/></svg>Enter identifiers</h2><button id="sampleBtn"><svg><use href="#sample"/></svg>Try sample</button></div>
+<label for="ids">Paste one CIN or LLPIN per line.</label>
+<div class="editor"><div id="numbers" aria-hidden="true"></div><textarea wrap="off" id="ids" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U72900KA2020PTC123456"></textarea></div>
+<div class="bar meta"><span id="count">0 identifiers</span><button id="clear" disabled>Clear</button></div>
+<div id="alert" role="alert"></div>
+<button class="primary" id="run">Check identifiers <svg><use href="#arrow"/></svg></button>
+<small><svg><use href="#lock"/></svg>Checked locally in your browser. No data uploaded.</small>
+</section>
+<section class="card example">
+<div class="bar"><h2>Format breakdown</h2><div class="tabs"><button id="cin" aria-pressed="true">CIN</button><button id="llp" aria-pressed="false">LLPIN</button></div></div>
+<div id="code"></div><div id="fields"></div>
+</section></div>
+<section class="card" id="results" hidden>
+<div class="bar"><h2 tabindex="-1" id="heading">Results</h2><button id="download">Export CSV ↓</button></div>
+<div id="filters" class="tabs"></div>
+<div id="rows"></div>
+<div class="bar" id="pages"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</section>
+<footer>Checks format only. To confirm registration, use the <a target="_blank" rel="noopener" href="https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html">MCA portal ↗</a></footer>
+</main>
+<dialog><div class="bar"><h2>Format guide</h2><button id="close" aria-label="Close guide">×</button></div>
+<p>A Corporate Identity Number (CIN) has 21 characters. L means listed and U means unlisted. The next five digits describe the industry, followed by the state code, incorporation year, company type and six-digit registration number.</p>
+<details><summary>Company type codes</summary><div id="types"></div></details>
+<details><summary>State and union territory codes</summary><div id="states"></div></details>
+<p>A Limited Liability Partnership Identification Number (LLPIN) has three letters, a hyphen and four digits. Look up the LLP on the MCA portal for its state and year.</p>
+<p>Blank lines are skipped. Lowercase letters and surrounding spaces are accepted. Repeated entries keep their original line numbers.</p>
+<p>Years from 1850 to the current year are accepted. Industry and registration numbers are checked for length and digits only. A format match cannot establish a company’s existence or current status.</p>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</html>
